@@ -1,1 +1,171 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OLD FC | Pro Clubs</title><link rel="stylesheet" href="/old.css"><body><div id="root"></div><script src="/old.js"></script></body></html>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OLD FC | Pro Clubs</title><style>*{box-sizing:border-box}body{background:#090a0c;color:#fafafa;font:15px Arial,sans-serif;margin:0;color-scheme:dark}button,input,select{font:inherit;color:inherit;background:none;border:0;border-radius:9px;padding:11px 14px}button,select{cursor:pointer}button:hover,button.on{background:#26282c;color:white}aside{position:fixed;right:0;top:0;bottom:0;width:213px;background:#101113;border-left:1px solid #232429;padding:25px 16px;display:flex;flex-direction:column;gap:6px}.logo{font:italic 1000 45px Arial;letter-spacing:-4px;text-align:center;margin:5px 0 34px}.logo span{display:block;font:700 9px Arial;letter-spacing:3px;color:#999}aside button{display:flex;align-items:center;gap:15px;color:#aaaeb6;padding:14px}img{width:19px;opacity:.75}aside button.active,.white{background:#fafafa;color:#111;font-weight:bold}.active img{filter:invert(1)}footer{margin-top:auto;padding:16px;color:#aaa;overflow:hidden}main{margin-right:213px;padding:24px 4vw;max-width:1580px}header,.row,.club,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header>div{display:flex;gap:10px}select,input,.mode{background:#17181b;border:1px solid #303136;font-size:14px}.mode{color:#c6c7cc}article{margin:20px 0 24px;border-radius:18px;padding:42px;background:linear-gradient(90deg,transparent,#08090b22 35%,#101113 85%),url(./public/cup.png) left 45%/cover;border:1px solid #333}article small{display:inline-block;letter-spacing:3px;font:bold 11px Arial;color:#ccc}h1{font-size:clamp(30px,4vw,58px);margin:15px 0 0}p{color:#b6b7bf;line-height:1.65}article p{margin:10px 0 26px}.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:20px}section,dialog{background:#121316;border:1px solid #292a2f;border-radius:16px;min-width:0;margin-bottom:18px;overflow:hidden}section header{padding:5px 18px;border-bottom:1px solid #28292e}section header button:not(.white),small,nav{color:#9d9fa9;font-size:13px}.game,.row{width:100%;padding:19px 15px;border-bottom:1px solid #232529;border-radius:0}.game{display:grid;align-items:center;grid-template-columns:1fr 1.65fr 1fr 1.65fr 1fr;gap:5px;font-size:14px}.club{justify-content:start;font-weight:bold}.game .club:nth-child(2){flex-direction:row-reverse}.crest{display:inline-grid;place-items:center;background:linear-gradient(120deg,#f6dc93,#966328);color:#121212;width:29px;height:33px;clip-path:polygon(50% 0,100% 14%,90% 76%,50% 100%,10% 76%,0 14%);font:bold 13px Arial;flex-shrink:0}.c1{background:#b6d7fa}.c2{background:#e9e9ef}.c3{background:#f79988}.c4{background:#baace8}.c5{background:#9dd6c4}.st1{color:#ff7777}.st1:before{content:'● ';font-size:10px}strong{font-size:17px}nav{justify-content:start;padding:12px;overflow:auto}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:center;padding:10px;border-bottom:1px solid #232429}th{color:#999ca7;font-weight:400;background:#17181c}td:last-child{font-weight:bold}section p,center{padding:25px}dialog{margin:auto;width:min(520px,95vw);overflow:auto;padding:24px;color:white}dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}label{display:grid;gap:7px;margin:14px 0;color:#ccc}.check{display:inline-flex;margin:8px}td input{width:75px}form header:last-child{margin-top:24px}a{color:white}
+@media(max-width:1120px){.grid{grid-template-columns:100%}article{background-size:cover,auto 125%;background-repeat:no-repeat;background-color:#101113}}
+@media(max-width:800px){aside{position:static;flex-direction:row;overflow:auto;width:100%;padding:10px}aside button{white-space:nowrap;gap:7px;padding:10px}footer,.logo span{display:none}.logo{margin:0 10px;font-size:29px}main{margin:0;padding:12px}main>header{flex-wrap:wrap}h2{margin:10px 0}article{padding:28px 17px;background-size:cover,auto 105%;background-image:linear-gradient(90deg,#0002,#101113eb 73%),url(./public/cup.png)}.game{padding:15px 4px;font-size:12px;gap:1px}.game .club,.game .club:nth-child(2){flex-direction:column}.game small{font-size:11px}th,td{padding:8px 5px}main select{max-width:45vw}nav button{padding:10px}strong{font-size:14px}}
+.auth{margin:12vh auto;padding:36px;width:min(92%,420px);background:linear-gradient(#0c0c0de6,#121316),url(./public/cup.png) left center/cover}.auth input{width:100%}.auth p{padding:0;color:#efa6a6}footer{overflow-wrap:anywhere}
+aside a{padding:12px;white-space:nowrap;color:#ccc}</style><body><div id="root"></div><script>(()=>{
+const $=s=>document.querySelector(s),root=$('#root'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),uid=()=>crypto.randomUUID()
+let session,d,mode=localStorage.oldMode||'demo',page=0,cid='',filter=0
+const images={"calendar-days":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtY2FsZW5kYXItZGF5cyIgYXJpYS1oaWRkZW49InRydWUiPjxwYXRoIGQ9Ik04IDJ2MyI+PC9wYXRoPjxwYXRoIGQ9Ik0xNiAydjMiPjwvcGF0aD48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSIyIj48L3JlY3Q+PHBhdGggZD0iTTMgOWgxOCI+PC9wYXRoPjxwYXRoIGQ9Ik04IDEzaC4wMSI+PC9wYXRoPjxwYXRoIGQ9Ik0xMiAxM2guMDEiPjwvcGF0aD48cGF0aCBkPSJNMTYgMTNoLjAxIj48L3BhdGg+PHBhdGggZD0iTTggMTdoLjAxIj48L3BhdGg+PHBhdGggZD0iTTEyIDE3aC4wMSI+PC9wYXRoPjxwYXRoIGQ9Ik0xNiAxN2guMDEiPjwvcGF0aD48L3N2Zz4=","chart-no-axes-column":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtY2hhcnQtbm8tYXhlcy1jb2x1bW4iIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNNSAyMXYtNiI+PC9wYXRoPjxwYXRoIGQ9Ik0xMiAyMVYzIj48L3BhdGg+PHBhdGggZD0iTTE5IDIxVjkiPjwvcGF0aD48L3N2Zz4=","layout-dashboard":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtbGF5b3V0LWRhc2hib2FyZCIgYXJpYS1oaWRkZW49InRydWUiPjxyZWN0IHdpZHRoPSI3IiBoZWlnaHQ9IjkiIHg9IjMiIHk9IjMiIHJ4PSIxIj48L3JlY3Q+PHJlY3Qgd2lkdGg9IjciIGhlaWdodD0iNSIgeD0iMTQiIHk9IjMiIHJ4PSIxIj48L3JlY3Q+PHJlY3Qgd2lkdGg9IjciIGhlaWdodD0iOSIgeD0iMTQiIHk9IjEyIiByeD0iMSI+PC9yZWN0PjxyZWN0IHdpZHRoPSI3IiBoZWlnaHQ9IjUiIHg9IjMiIHk9IjE2IiByeD0iMSI+PC9yZWN0Pjwvc3ZnPg==","settings":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtc2V0dGluZ3MiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNOS42NzEgNC4xMzZhMi4zNCAyLjM0IDAgMCAxIDQuNjU5IDAgMi4zNCAyLjM0IDAgMCAwIDMuMzE5IDEuOTE1IDIuMzQgMi4zNCAwIDAgMSAyLjMzIDQuMDMzIDIuMzQgMi4zNCAwIDAgMCAwIDMuODMxIDIuMzQgMi4zNCAwIDAgMS0yLjMzIDQuMDMzIDIuMzQgMi4zNCAwIDAgMC0zLjMxOSAxLjkxNSAyLjM0IDIuMzQgMCAwIDEtNC42NTkgMCAyLjM0IDIuMzQgMCAwIDAtMy4zMi0xLjkxNSAyLjM0IDIuMzQgMCAwIDEtMi4zMy00LjAzMyAyLjM0IDIuMzQgMCAwIDAgMC0zLjgzMUEyLjM0IDIuMzQgMCAwIDEgNi4zNSA2LjA1MWEyLjM0IDIuMzQgMCAwIDAgMy4zMTktMS45MTUiPjwvcGF0aD48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIzIj48L2NpcmNsZT48L3N2Zz4=","shield":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtc2hpZWxkIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTIwIDEzYzAgNS0zLjUgNy41LTcuNjYgOC45NWExIDEgMCAwIDEtLjY3LS4wMUM3LjUgMjAuNSA0IDE4IDQgMTNWNmExIDEgMCAwIDEgMS0xYzIgMCA0LjUtMS4yIDYuMjQtMi43MmExLjE3IDEuMTcgMCAwIDEgMS41MiAwQzE0LjUxIDMuODEgMTcgNSAxOSA1YTEgMSAwIDAgMSAxIDF6Ij48L3BhdGg+PC9zdmc+","trophy":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtdHJvcGh5IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTEwIDE0LjY2VjE3YTEgMSAwIDAgMS0xIDEgMiAyIDAgMCAwLTIgMnYyIj48L3BhdGg+PHBhdGggZD0iTTE0IDE0LjY2VjE3YTEgMSAwIDAgMCAxIDEgMiAyIDAgMCAxIDIgMnYyIj48L3BhdGg+PHBhdGggZD0iTTE3LjkxNiAxMEgxOS41QTIuNSAyLjUgMCAwIDAgMjIgNy41VjVhMSAxIDAgMCAwLTEtMWgtMyI+PC9wYXRoPjxwYXRoIGQ9Ik00IDIyaDE2Ij48L3BhdGg+PHBhdGggZD0iTTYgOWE2IDYgMCAwIDAgMTIgMFYzYTEgMSAwIDAgMC0xLTFIN2ExIDEgMCAwIDAtMSAxeiI+PC9wYXRoPjxwYXRoIGQ9Ik02LjA4NCAxMEg0LjVBMi41IDIuNSAwIDAgMSAyIDcuNVY1YTEgMSAwIDAgMSAxLTFoMyI+PC9wYXRoPjwvc3ZnPg==","users":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtdXNlcnMiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMTYgMjF2LTJhNCA0IDAgMCAwLTQtNEg2YTQgNCAwIDAgMC00IDR2MiI+PC9wYXRoPjxwYXRoIGQ9Ik0xNiAzLjEyOGE0IDQgMCAwIDEgMCA3Ljc0NCI+PC9wYXRoPjxwYXRoIGQ9Ik0yMiAyMXYtMmE0IDQgMCAwIDAtMy0zLjg3Ij48L3BhdGg+PGNpcmNsZSBjeD0iOSIgY3k9IjciIHI9IjQiPjwvY2lyY2xlPjwvc3ZnPg==","wallet":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtd2FsbGV0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTE5IDdWNGExIDEgMCAwIDAtMS0xSDVhMiAyIDAgMCAwIDAgNGgxNWExIDEgMCAwIDEgMSAxdjRoLTNhMiAyIDAgMCAwIDAgNGgzYTEgMSAwIDAgMCAxLTF2LTJhMSAxIDAgMCAwLTEtMSI+PC9wYXRoPjxwYXRoIGQ9Ik0zIDV2MTRhMiAyIDAgMCAwIDIgMmgxNWExIDEgMCAwIDAgMS0xdi00Ij48L3BhdGg+PC9zdmc+"};const pages=['الرئيسية','البطولات','المباريات','الأندية','اللاعبون','الإحصائيات','المالية','النسخ والنشر'],icons=['layout-dashboard','trophy','calendar-days','shield','users','chart-no-axes-column','wallet','settings'],states=['قادمة','مباشرة','منتهية'],metrics=['الأهداف','الصناعة','التدخلات','التمريرات','الأخطاء','فقدان الكرة','استعادة الكرة'],formats=['دوري','ذهاب وإياب','خروج المغلوب','مجموعات وإقصائيات','سويسري','مخصص']
+function demo(){
+let teams=['الصقور','العاصفة','الذئاب','الملوك','النخبة','النجوم'].map((name,i)=>({name,id:'t'+i})),players=['Fahad','Nawaf','Saad','Khalid','Ziyad','Majed'].map((name,i)=>({name,id:'p'+i,team:'t'+i,num:i+7,pos:'ST'}))
+return {teams,players,cups:[{id:'c',name:'دوري المحترفين',format:formats[0],ids:teams.map(t=>t.id)}],money:[],games:[[0,1,3,1],[2,3,2,0],[4,5,1,1],[0,2,1,0],[1,4],[3,5]].map(([a,b,x=0,y=0],i)=>({id:'g'+i,cup:'c',a:'t'+a,b:'t'+b,x,y,state:i<3?2:i===3?1:0,round:i<3?'الجولة 1':'الجولة 2',time:'2026-12-'+(i<3?'18':'19')+'T'+(18+i)+':00',stats:{['p'+a]:[x],['p'+b]:[y]}}))}
+}
+
+const key=()=> 'oldfc-v1-'+mode,blank=()=>({teams:[],games:[],players:[],cups:[],money:[]})
+let snapshot=null
+const view=location.hash!=='#manage'
+window.onhashchange=()=>location.reload()
+let sample=false
+async function load(){
+if(view&&!snapshot){const res=await fetch('./results.json',{cache:'no-store'});if(!res.ok)throw Error();let payload=await res.json();sample=payload.demo===true;snapshot=sample?demo():payload}
+session={name:view?'عرض النتائج':'حفظ على هذا الجهاز'}
+d=snapshot||JSON.parse(localStorage.getItem(key())||'null')||(mode==='demo'?demo():blank())
+render()}
+async function save(){
+try{localStorage.setItem(key(),JSON.stringify(d));render()}catch{alert('تعذر الحفظ، صدّر نسخة احتياطية')}}
+function download(name,data){
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function publish(){download('results.json',JSON.stringify({...d,money:[]},null,2))}
+const btn=(s,a,c='')=>'<button class="'+c+'" data-a="'+a+'">'+s+'</button>',team=id=>d.teams.find(t=>t.id===id),cup=()=>d.cups.find(t=>t.id===cid),games=()=>d.games.filter(g=>g.cup===cid),crest=id=>'<i class="crest c'+d.teams.findIndex(t=>t.id===id)%6+'">'+esc(team(id)?.name.slice(0,2))+'</i>',club=id=>'<span class="club">'+crest(id)+esc(team(id)?.name)+'</span>',empty='<p>لا توجد بيانات حتى الآن</p>'
+function rank(){
+return (cup()?.ids||[]).map(id=>{let n=0,p=0,f=0,l=0,w=0;for(let g of games())if(g.state===2&&[g.a,g.b].includes(id)){n++;let [x,y]=g.a===id?[g.x,g.y]:[g.y,g.x];f+=x;l+=y;p+=x>y?3:x===y?1:0;w+=+(x>y)}return {id,n,p,f,l,w}}).sort((a,b)=>b.p-a.p||(b.f-b.l)-(a.f-a.l)||b.f-a.f)}
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(rows.length?'':empty)}
+const standings=()=>table(['#','النادي','لعب','فاز','+/-','نقاط'],rank().map((r,i)=>[i+1,club(r.id),r.n,r.w,r.f-r.l,'<b>'+r.p+'</b>']))
+function match(g){return btn('<small class="st'+g.state+'">'+states[g.state]+'</small>'+club(g.a)+'<strong dir="ltr">'+(g.state?g.x+' - '+g.y:g.time.slice(11))+'</strong>'+club(g.b)+'<small>'+esc(g.round)+'<br>'+g.time.slice(5,10)+'</small>','game:'+g.id,'game')}
+const panel=(s,h,a='')=>'<section><header><h3>'+s+'</h3>'+a+'</header>'+h+'</section>',totals=id=>metrics.map((_,i)=>games().reduce((v,g)=>v+(g.state===2?g.stats[id]?.[i]||0:0),0))
+function render(){
+if(!cup())cid=d.cups[0]?.id||''
+let c=cup(),gs=games().sort((a,b)=>a.time.localeCompare(b.time)),select='<select id="pick">'+d.cups.map(t=>'<option value="'+t.id+'" '+(cid===t.id?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select>',body='',add=(s,a)=>btn('＋ '+s,a,'white'),tabs=['الكل',...states].map((x,i)=>btn(x,'filter:'+i,filter===i?'on':'')).join('')
+if(page===0)body='<article><small dir="ltr">OLD &nbsp; / &nbsp; PRO CLUBS</small><h1>'+esc(c?.name||'ابدأ أول بطولة')+'</h1><p>'+(c?esc(c.format)+'　 •　 '+c.ids.length+' أندية　 •　 '+gs.length+' مباريات':'أضف الأندية ثم اختر نظام البطولة')+'</p>'+btn(c?'إدارة البطولة　←':'إضافة نادٍ',c?'cup:'+cid:'team','white')+'</article><div class="grid">'+panel('المباريات',gs.sort((a,b)=>[1,0,2].indexOf(a.state)-[1,0,2].indexOf(b.state)).slice(0,5).map(match).join('')||empty,btn('عرض الكل ←','nav:2'))+panel('جدول الترتيب',standings(),btn('التفاصيل','nav:5'))+'</div>'
+if(page===1)body=panel('البطولات',d.cups.map(t=>btn(esc(t.name)+'　 ·　'+esc(t.format)+'　 ←','cup:'+t.id,'row')).join('')||empty,add('بطولة','cup'))
+if(page===2)body=panel('جدول المباريات','<nav>'+tabs+'</nav>'+(gs.filter(g=>!filter||g.state===filter-1).map(match).join('')||empty),c?add('مباراة','game'):'')
+if(page===3)body=panel('الأندية',d.teams.map(t=>btn(club(t.id)+'<small>'+d.players.filter(p=>p.team===t.id).length+' لاعبين　←</small>','team:'+t.id,'row')).join('')||empty,add('نادٍ','team'))
+if(page===4)body=panel('قائمة اللاعبين',d.players.map(p=>btn('<b>'+esc(p.name)+' #'+p.num+' · '+esc(p.pos)+'</b>'+club(p.team),'player:'+p.id,'row')).join('')||empty,add('لاعب','player'))
+if(page===5)body=panel('ترتيب الأندية',standings())+panel('إحصائيات اللاعبين',table(['اللاعب',...metrics],d.players.map(p=>[esc(p.name),...totals(p.id)]).sort((a,b)=>b[1]-a[1])))
+if(page===6)body=panel('الرصيد　'+d.money.reduce((s,m)=>s+m.amount,0).toFixed(2)+' ر.س',d.money.map(m=>btn(esc(m.name)+'　'+m.amount+' ر.س','money:'+m.id,'row')).join('')||empty,add('حركة','money'))
+if(page===7)body=panel('إدارة البيانات','<p>بياناتك محفوظة في هذا المتصفح فقط. النسخة الاحتياطية تشمل المالية. ارفع ملف results.json إلى المجلد الرئيسي في GitHub لتحديث صفحة الجمهور. لا ترفع النسخة الاحتياطية.</p>'+btn('تحميل نسخة احتياطية','backup','white')+btn('استعادة نسخة','restore')+btn('تصدير results.json','publish','white'))
+root.innerHTML='<aside><div class="logo">OLD<span>PRO CLUBS</span></div>'+pages.slice(0,view?6:8).map((s,i)=>btn('<img src="'+images[icons[i]]+'">'+s,'nav:'+i,i===page?'active':'')).join('')+'<footer>'+esc(session.name)+''+''+'</footer></aside><main><header><h2>'+pages[page]+'</h2><div>'+btn(mode==='demo'?'بيانات تجريبية ⇄':'بياناتي ⇄','mode','mode')+(c?select:'')+'</div></header>'+body+'</main><dialog></dialog>'
+if(view&&sample)$('main').insertAdjacentHTML('afterbegin','<small>عرض تجريبي • الأسماء والنتائج للتجربة</small>')
+$('aside').insertAdjacentHTML('beforeend',view?'<a href="#manage">إدارة محلية</a>':'<a href="#">صفحة الجمهور</a>')
+if(view)root.querySelectorAll('.mode,.white').forEach(x=>x.remove())
+if($('#pick'))$('#pick').onchange=e=>{cid=e.target.value;render()}
+}
+function edit(k,id){
+let list=d[k==='money'?k:k+'s'],o=list.find(x=>x.id===id)||{},html='',title={team:'النادي',player:'ملف اللاعب',money:'حركة مالية',game:'تفاصيل المباراة',cup:'إدارة البطولة'}[k]
+const input=(n,s,t='text',v=o[n]??'')=>'<label>'+s+'<input required name="'+n+'" type="'+t+'" maxlength="55" '+(t==='number'?'min="0" max="9999"':'')+' value="'+esc(v)+'"></label>',sel=(n,s,arr,v=o[n])=>'<label>'+s+'<select required name="'+n+'">'+arr.map((t,i)=>'<option value="'+(t.id??i)+'" '+((t.id??i)==v?'selected':'')+'>'+esc(t.name??t)+'</option>').join('')+'</select></label>'
+if(k!=='game')html=input('name',k==='money'?'البيان':'الاسم')
+if(k==='team')html+=d.players.filter(p=>id&&p.team===id).map(p=>'<p>'+esc(p.name)+' · '+esc(p.pos)+'</p>').join('')
+if(k==='player'){
+if(!d.teams.length)return edit('team')
+html+=sel('team','النادي',d.teams)+input('num','رقم القميص','number')+input('pos','المركز')+(id?table(metrics,[totals(id)]):'')}
+if(k==='money')html+=input('amount','المبلغ بالريال','number',Math.abs(o.amount||0)).replace('max="9999"','step=".01"')+sel('sign','النوع',['إيراد','مصروف'],+(o.amount<0))
+if(k==='cup'){
+if(d.teams.length<2)return alert('أضف ناديين على الأقل من صفحة الأندية')
+html+=sel('format','النظام',formats,formats.indexOf(o.format))+'<p>الأندية المشاركة</p>'+d.teams.map(t=>'<label class="check"><input type="checkbox" name="ids" value="'+t.id+'" '+(!id||o.ids.includes(t.id)?'checked':'')+'>'+esc(t.name)+'</label>').join('')+'<p>للدوري يمكنك توليد الجدول تلقائيًا. أضف أدوار الأنظمة الأخرى يدويًا من المباريات.</p>'+(!d.games.some(g=>g.cup===id)?'<label class="check"><input type="checkbox" name="auto"> توليد جدول الدوري</label>'+input('start','موعد البداية بتوقيت الرياض','datetime-local','2026-12-20T20:00'):'')
+}
+if(k==='game'){
+let teams=cup().ids.map(team)
+html+=input('round','الجولة أو المجموعة','text',o.round||'الجولة 1')+input('time','التوقيت • الرياض','datetime-local',o.time||'2026-12-20T20:00')+sel('state','الحالة',states)+['a','b'].map((n,i)=>sel(n,i?'الضيف':'المضيف',teams,o[n]||teams[i].id)+input(i?'y':'x','الأهداف','number',(i?o.y:o.x)||0)).join('')+'<div id="stats"></div><p>حفظ المباراة كمنتهية يعتمد النتيجة والإحصائيات.</p>'
+}
+let dialog=$('dialog')
+dialog.innerHTML='<form><header><h3>'+title+'</h3><button type="button" data-a="close">✕</button></header>'+html+'<header><button class="white">حفظ</button>'+(id?'<button type="button" id="del">حذف</button>':'')+'</header></form>'
+dialog.showModal()
+let form=$('form')
+if(k==='game'){
+let update=()=>{$('#stats').innerHTML=table(['اللاعب',...metrics],d.players.filter(p=>[form.elements.a.value,form.elements.b.value].includes(p.team)||o.stats?.[p.id]).map(p=>[esc(p.name),...metrics.map((_,i)=>input(p.id+i,'','number',o.stats?.[p.id]?.[i]||0))]))}
+form.elements.a.onchange=form.elements.b.onchange=update;update()}
+if(id)$('#del').onclick=()=>{
+if(k==='team'&&(d.cups.some(c=>c.ids.includes(id))||d.players.some(p=>p.team===id))||k==='player'&&d.games.some(g=>g.stats[id]))return alert('هذا السجل مرتبط ببيانات أخرى')
+if(confirm('تأكيد الحذف مع المباريات التابعة إن وجدت؟')){list.splice(list.indexOf(o),1);if(k==='cup')d.games=d.games.filter(g=>g.cup!==id);save()}}
+form.onsubmit=e=>{
+e.preventDefault()
+let fd=new FormData(form),v=Object.fromEntries(fd),item={id:id||uid(),name:v.name?.trim()}
+if(k!=='game'&&(!item.name||list.some(t=>k!=='money'&&t.id!==id&&t.name===item.name)))return alert('أدخل اسمًا غير مكرر')
+if(k==='player')Object.assign(item,{team:v.team,num:+v.num,pos:v.pos})
+if(k==='money')item.amount=v.sign==1?-v.amount:+v.amount
+if(k==='cup'){
+item.ids=fd.getAll('ids');item.format=formats[v.format]
+if(item.ids.length<2||d.games.some(g=>g.cup===id&&(!item.ids.includes(g.a)||!item.ids.includes(g.b))))return alert('اختر ناديين على الأقل واحتفظ بأندية المباريات المسجلة')
+if(v.auto){
+if(v.format>1)return alert('التوليد متاح للدوري فقط')
+let ids=[...item.ids];if(ids.length%2)ids.push(null)
+for(let r=0;r<(ids.length-1)*(1+Number(v.format));r++){
+for(let j=0;j<ids.length/2;j++){
+let a=ids[j],b=ids[ids.length-1-j];if(!a||!b)continue
+if(r>=ids.length-1)[a,b]=[b,a]
+let time=new Date(Date.parse(v.start+'Z')+86400000*r).toISOString().slice(0,16)
+d.games.push({id:uid(),cup:item.id,a,b,x:0,y:0,stats:{},state:0,time,round:'الجولة '+(r+1)})}
+ids.splice(1,0,ids.pop())}}
+cid=item.id}
+if(k==='game'){
+if(v.a===v.b)return alert('اختر ناديين مختلفين')
+item={id:item.id,cup:cid,a:v.a,b:v.b,x:+v.x,y:+v.y,time:v.time,round:v.round,state:+v.state,stats:{}}
+for(let p of d.players)if(fd.has(p.id+'0'))item.stats[p.id]=metrics.map((_,i)=>+v[p.id+i])}
+if(id)Object.assign(o,item);else list.push(item)
+dialog.close();save()}
+}
+root.onclick=e=>{
+let a=e.target.closest('[data-a]')?.dataset.a;if(!a)return
+let [k,id]=a.split(':')
+if(k==='backup')return download('OLD-'+mode+'.json',JSON.stringify(d))
+if(k==='publish')return publish()
+if(k==='restore'){
+let f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{try{let obj=JSON.parse(await f.files[0].text());if(!Object.keys(blank()).every(k=>Array.isArray(obj[k]))||/[<>]/.test(JSON.stringify(obj)))throw Error()
+if(confirm('استبدال بيانات الوضع الحالي بالنسخة المختارة؟')){d=obj;save()}}catch{alert('ملف غير صالح')}};f.click();return}
+if(view&&k==='game'){const g=games().find(t=>t.id===id);let box=$('dialog');box.innerHTML='<header>'+club(g.a)+'<b dir="ltr">'+g.x+' - '+g.y+'</b>'+club(g.b)+'</header><p>'+esc(g.round)+' • '+esc(g.time.replace('T',' '))+'</p>'+table(['اللاعب',...metrics],d.players.filter(p=>g.stats[p.id]).map(p=>[esc(p.name),...metrics.map((_,i)=>g.stats[p.id][i]||0)]))+btn('إغلاق','close');box.showModal();return}
+if(view&&!['close','nav','filter'].includes(k))return
+if(k==='close')return $('dialog').close()
+if(k==='request')return save({action:'request'})
+if(['admin','blocked'].includes(k))return save({action:'role',id:a.slice(k.length+1),role:k})
+if(k==='mode'){mode=localStorage.oldMode=mode==='demo'?'real':'demo';cid='';page=0;return load()}
+if(k==='nav'){page=+id;filter=0}
+else if(k==='filter')filter=+id
+else return edit(k,id)
+render()}
+load().catch(e=>{if(e.message!=='login')root.textContent='تعذر الاتصال. حدّث الصفحة للمحاولة مجددًا.'})
+})()
+</script></body></html>
+<!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
